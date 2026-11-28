@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fbf5ec">
-<title>馬撫でシミュレーター</title>
-<meta name="description" content="晴れた牧場と夜の馬房で、馬の鼻先や前髪を撫で、掌で顎を支えられる。">
+<title>Pet the Horse</title>
+<meta name="description" content="Pet a horse in a sunny pasture or a moonlit stable.">
 <script>
 const horseSettingsKey = 'pet-the-horse.settings.v1';
 const horseCoatKey = 'pet-the-horse.coat.v1';
@@ -318,10 +318,10 @@ html.is-full-page .profile { display:none; }
   <symbol id="sound-waves" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
 </svg>
 <main>
-<section id="viewer" aria-label="馬撫でシミュレーター">
+<section id="viewer" aria-label="Pet the Horse">
   <div class="playfield">
     <div id="nose-gutter" aria-hidden="true"></div>
-    <div id="stage" tabindex="0" role="group" aria-label="茶の馬を撫でる" aria-describedby="gesture" aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight ArrowDown Shift+ArrowDown ArrowUp Shift+ArrowUp Space Enter">
+    <div id="stage" tabindex="0" role="group" aria-label="Pet the bay horse" aria-describedby="gesture" aria-keyshortcuts="ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight ArrowDown Shift+ArrowDown ArrowUp Shift+ArrowUp Space Enter">
       <img id="day-backdrop" class="backdrop" data-asset="meadow.webp" alt="" aria-hidden="true" draggable="false" decoding="async">
       <img id="night-backdrop" class="backdrop" data-asset="open-stall.webp" alt="" aria-hidden="true" draggable="false" decoding="async">
       <img id="gate-mask" data-asset="socket-bar.png" alt="" hidden decoding="async">
@@ -329,44 +329,44 @@ html.is-full-page .profile { display:none; }
       <canvas id="hand-layer" aria-hidden="true"></canvas>
       <span id="touch-point" aria-hidden="true" hidden></span>
       <div id="scene-status">
-        <span class="scene-spinner" role="status"><span class="sr">読み込み中</span></span>
+        <span class="scene-spinner" role="status"><span class="sr">Loading</span></span>
         <span id="read-percent" aria-hidden="true"></span>
         <script>
           const readPercent = document.getElementById('read-percent');
           function showReadPercent(value) { readPercent.textContent = value + '%'; }
           document.addEventListener('DOMContentLoaded', () => showReadPercent(100), {once:true});
         </script><script>showReadPercent( 7)</script>
-        <button type="button" class="scene-retry" aria-label="読み込み直す">↻</button>
+        <button type="button" class="scene-retry" aria-label="Reload">↻</button>
       </div>
       <div id="nose-cue" hidden aria-hidden="true">
         <svg viewBox="0 0 60 56" width="60" height="56"><g class="ripple" fill="none" stroke="#fffaf0" stroke-width="2"><circle cx="15" cy="15" r="7"/><circle cx="15" cy="15" r="11" opacity=".65"/></g><g class="tap-finger"><path d="M15 14q-3 0-3 4l1 17-5-5q-4-3-6 1-1 2 2 6l10 13 2 5h20l2-5q5-5 5-13v-3q0-4-4-4-2 0-3 2v-3q0-4-4-4-2 0-3 3v-2q0-4-4-4-3 0-4 3l-1 6-2-14q0-3-3-3Z" transform="rotate(-20 15 15)" fill="#fffaf0" stroke="#503b2c" stroke-width="2.2" stroke-linejoin="round"/></g></svg>
       </div>
     </div>
-    <button type="button" id="theme" class="icon-button" role="switch" aria-checked="false" aria-label="夜の馬房"><svg aria-hidden="true" viewBox="0 0 24 24"><use class="moon" href="#moon"/><use class="sun" href="#sun"/></svg></button>
+    <button type="button" id="theme" class="icon-button" role="switch" aria-checked="false" aria-label="Night stable"><svg aria-hidden="true" viewBox="0 0 24 24"><use class="moon" href="#moon"/><use class="sun" href="#sun"/></svg></button>
   </div>
   <div class="toolbar">
-    <div id="coat-choices" class="coat-choices" role="group" aria-label="毛色を選ぶ">
-      <button type="button" data-coat="bay" aria-label="茶" aria-pressed="true" style="--sample:0%"><span class="swatch" aria-hidden="true"></span></button>
-      <button type="button" data-coat="silver" aria-label="銀灰" aria-pressed="false" style="--sample:20%"><span class="swatch" aria-hidden="true"></span></button>
-      <button type="button" data-coat="black" aria-label="黒" aria-pressed="false" style="--sample:40%"><span class="swatch" aria-hidden="true"></span></button>
-      <button type="button" data-coat="copper" aria-label="銅色" aria-pressed="false" style="--sample:60%"><span class="swatch" aria-hidden="true"></span></button>
-      <button type="button" data-coat="white" aria-label="白" aria-pressed="false" style="--sample:80%"><span class="swatch" aria-hidden="true"></span></button>
-      <button type="button" data-coat="pinto" aria-label="白地に茶ぶち" aria-pressed="false" style="--sample:100%"><span class="swatch" aria-hidden="true"></span></button>
+    <div id="coat-choices" class="coat-choices" role="group" aria-label="Choose a coat">
+      <button type="button" data-coat="bay" aria-label="Bay" aria-pressed="true" style="--sample:0%"><span class="swatch" aria-hidden="true"></span></button>
+      <button type="button" data-coat="silver" aria-label="Silver gray" aria-pressed="false" style="--sample:20%"><span class="swatch" aria-hidden="true"></span></button>
+      <button type="button" data-coat="black" aria-label="Black" aria-pressed="false" style="--sample:40%"><span class="swatch" aria-hidden="true"></span></button>
+      <button type="button" data-coat="copper" aria-label="Copper" aria-pressed="false" style="--sample:60%"><span class="swatch" aria-hidden="true"></span></button>
+      <button type="button" data-coat="white" aria-label="White" aria-pressed="false" style="--sample:80%"><span class="swatch" aria-hidden="true"></span></button>
+      <button type="button" data-coat="pinto" aria-label="Pinto" aria-pressed="false" style="--sample:100%"><span class="swatch" aria-hidden="true"></span></button>
     </div>
     <div class="coat-tools">
-    <button type="button" id="sound" title="スズメの録音: Vladimir Yu. Arkhipov ／ CC BY-SA 3.0（抜粋・音量調整）" aria-describedby="sparrow-credit" class="icon-button" role="switch" aria-checked="true" aria-label="馬の鼻息、撫でる音、昼に聞こえるスズメと遠くの馬の鳴き声"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#speaker"/><use class="muted" href="#mute-mark"/><use class="waves" href="#sound-waves"/></svg></button>
-    <button type="button" id="expand" class="icon-button" aria-pressed="false" aria-label="全画面にする"><svg aria-hidden="true" viewBox="0 0 24 24"><use class="full" href="#icon-full"/><use class="exit" href="#icon-exit"/></svg></button>
+    <button type="button" id="sound" title="Bird recording: Vladimir Yu. Arkhipov / CC BY-SA 3.0 (edited)" aria-describedby="sparrow-credit" class="icon-button" role="switch" aria-checked="true" aria-label="Horse breathing, petting sounds, birds, and distant horses"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#speaker"/><use class="muted" href="#mute-mark"/><use class="waves" href="#sound-waves"/></svg></button>
+    <button type="button" id="expand" class="icon-button" aria-pressed="false" aria-label="Enter full screen"><svg aria-hidden="true" viewBox="0 0 24 24"><use class="full" href="#icon-full"/><use class="exit" href="#icon-exit"/></svg></button>
     </div>
   </div>
 </section>
-<footer class="profile"><nav aria-label="関連リンク">
-  <a href="https://pet-the-cat.pages.dev/" target="_blank" rel="noopener noreferrer">Cat</a> <span aria-hidden="true">|</span>
+<footer class="profile"><nav aria-label="Related links">
+  <a href="cat.html">Cat</a> <span aria-hidden="true">|</span>
   <span aria-current="page">Horse</span> <span aria-hidden="true">|</span>
-  <a href="https://x.com/zubububu" target="_blank" rel="noopener noreferrer" aria-label="X @zubububu">@zubububu</a>
+  <a href="https://github.com/chittranshsharma" target="_blank" rel="noopener noreferrer" aria-label="GitHub chittranshsharma">chittranshsharma</a>
 </nav></footer>
-<p id="sparrow-credit" class="sr">スズメの録音「Passer montanus.ogg」 © Vladimir Yu. Arkhipov (Arkhivov)。原音 https://commons.wikimedia.org/wiki/File:Passer_montanus.ogg 。抜粋、周波数・音量調整済み。編集した音源のライセンス CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/</p>
+<p id="sparrow-credit" class="sr">Bird recording “Passer montanus.ogg” by Vladimir Yu. Arkhipov (Arkhivov). Source: https://commons.wikimedia.org/wiki/File:Passer_montanus.ogg . Edited excerpt, frequency and volume adjusted. CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/</p>
 <p id="coat-status" class="sr" role="status"></p>
-<p id="gesture" class="sr">PCは最初に1回クリックすると、マウスを動かすだけで撫でられる。スマホは鼻先の指マークをタップし、そのまま指を滑らせて撫でられる。小鼻の横で手を少し止めると、馬が時々その手の匂いを嗅ぐ。鼻先に触れると、指の腹と掌に沿って鼻が奥に沈む。横や縦に動かすと鼻先もついてくる。その場で止めると押した深さを保つ。顎を掌で支え、手を下げると顎から離れる。顎から歯の高さまで上に滑らせると、鼻を撫でる手に戻る。横に撫でると、唇の先が手より遅れて大きく揺れ、小さく揺り返す。スマホでは唇から上に触れると、その瞬間から指より上に撫でる手が出る。上や左右へ短く滑らせて顔全体を撫でられる。小さく動かすと指に沿い、大きく滑らせると左右の小鼻や頭頂部、耳まで手が届く。頭の上へ行き過ぎても、指先は前髪や耳の縁に残る。マウスではドラッグで頭の上まで手を伸ばせる。耳を往復して掻くと、掻いた側の耳が付け根から揺れ、手を止めると揺れが収まる。耳の間では指を伸ばして前髪を撫でられる。月のボタンで夜の馬房に切り替わる。スマホで鼻の中央に触れると、指の80px上に撫でる手の中指の第二関節が見え、掌の下で鼻がへこむ。左右の矢印で小鼻、Shiftと左右の矢印でそれぞれの耳、下の矢印であごの下、Shiftと下の矢印で上唇、上の矢印で鼻筋、Shiftと上の矢印で頭頂部、スペースかEnterで鼻先の中央に触れる。</p>
+<p id="gesture" class="sr">Click once, then move the pointer to pet the horse. On a phone, touch and slide across its nose, face, mane, ears, or chin. Use the moon button for the night stable. Keyboard: arrow keys choose a petting area; Shift and arrow keys choose ears, lip, or forehead; Space or Enter pets the nose.</p>
 <script>
 (() => {
   'use strict';
@@ -642,7 +642,7 @@ html.is-full-page .profile { display:none; }
       const failed = () => {
         if (g.snortVoice !== voice) return;
         finish();
-        if (preview && audible()) window.alert('Snort 2を再生できなかった。');
+        if (preview && audible()) window.alert('Could not play snort sound.');
       };
       media.onended = finish;
       media.onerror = failed;
@@ -1216,7 +1216,7 @@ for (const img of document.querySelectorAll('img[data-asset]')) img.src = horseA
     viewer.classList.toggle('full', full);
     document.documentElement.classList.toggle('is-full-page', full);
     expand.setAttribute('aria-pressed', String(full));
-    expand.setAttribute('aria-label', full ? '全画面を終了' : '全画面にする');
+    expand.setAttribute('aria-label', full ? 'Exit full screen' : 'Enter full screen');
   }
   expand.addEventListener('click', async () => {
     if (fullTransition) return;
@@ -5296,7 +5296,7 @@ function createHorseNoseInput(horse, marker, audio, pointerIntro) {
     for(const button of coatButtons){
       const selected=button.dataset.coat===coat;
       button.setAttribute('aria-pressed',String(selected));
-      if(selected)stage.setAttribute('aria-label',button.getAttribute('aria-label')+'の馬を撫でる');
+      if(selected)stage.setAttribute('aria-label',button.getAttribute('aria-label')+' horse to pet');
     }
     document.documentElement.dataset.coat=coat;
   }
@@ -5336,7 +5336,7 @@ function createHorseNoseInput(horse, marker, audio, pointerIntro) {
           if(next!==wantedCoat)continue;
           if(activeCoat){
             wantedCoat=activeCoat;
-            coatStatus.textContent='毛色を読み込めなかった。もう一度選んでください。';
+            coatStatus.textContent='Could not load this coat. Please try again.';
           }else if(next!=='bay'){
             wantedCoat='bay';showSelection('bay');
           }else{
