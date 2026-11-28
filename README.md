@@ -11,7 +11,7 @@ Pet a cat. Befriend a horse. Stay a little longer.
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=222222)
 ![No build step](https://img.shields.io/badge/build-none-52765B?style=flat-square)
 
-**[Explore the project](#meet-your-company) · [Run locally](#make-yourself-at-home) · [Controls](#a-gentle-touch)**
+**[Pet the Horse](https://pet-your-animal.vercel.app/) · [Pet the Cat](https://pet-your-animal.vercel.app/cat.html) · [Run locally](#make-yourself-at-home)**
 
 </div>
 
@@ -79,7 +79,9 @@ The two scenes share the same site and link directly to each other. The horse pa
 
 ## Hosting
 
-Serve the repository root as a static website. For Vercel, import this repository, select **Other** as the framework, leave the build command empty, and use the repository root as the output directory.
+Live on **[pet-your-animal.vercel.app](https://pet-your-animal.vercel.app/)**, hosted on Vercel and connected to this repository. Changes pushed to `main` deploy automatically.
+
+To host your own copy, serve the repository root as a static website. For Vercel, select **Other** as the framework, leave the build command empty, and use the repository root as the output directory.
 
 ---
 
