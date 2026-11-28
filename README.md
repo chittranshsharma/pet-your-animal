@@ -2,64 +2,91 @@
 
 # Pet Your Animal
 
-### A little calm, one pet at a time.
+### A small place to slow down.
 
-**Two animals. Two moods. One quiet corner of the internet.**
+Pet a cat. Befriend a horse. Stay a little longer.
 
-[Pet the Horse](index.html) · [Pet the Cat](cat.html) · [GitHub](https://github.com/chittranshsharma)
+![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-663399?style=flat-square&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=222222)
+![No build step](https://img.shields.io/badge/build-none-52765B?style=flat-square)
+
+**[Explore the project](#meet-your-company) · [Run locally](#make-yourself-at-home) · [Controls](#a-gentle-touch)**
 
 </div>
 
 ---
 
-## Step into the scene
+## Meet your company
 
-Pet Your Animal is an interactive browser experience for taking a small break. Choose a cat or horse, move your pointer or finger across the scene, and watch the animal respond. There are no scores or timers. Just a moment to slow down.
+**Pet Your Animal** is a quiet, interactive corner of the web. Stroke a cat's back, follow the curve of its tail, or reach out to a horse's nose and watch it respond to your touch.
 
-| | Cat | Horse |
+Choose your favorite coat, switch from daylight to moonlight, turn on the sound, and settle into the scene. There are no scores, deadlines, or accounts to create.
+
+<table>
+<tr><th>For the cat people</th><th>For the horse people</th></tr>
+<tr><td>
+
+- 14 cats to choose from
+- Head, back, and tail interactions
+- Adjustable size and body width
+- Soft purring and a moonlit room
+
+</td><td>
+
+- Six horse coat colors
+- Nose, face, mane, ear, and chin interactions
+- Responsive touch and movement
+- A sunny pasture or a night stable
+
+</td></tr>
+</table>
+
+Both scenes work with a mouse, touch, or keyboard. Full screen lets the scene fill your display, and the links beneath it let you switch animals.
+
+## A gentle touch
+
+| | Mouse or touch | Keyboard |
 | --- | --- | --- |
-| **What you do** | Stroke the head, back, or tail | Pet the nose, face, mane, ears, and chin |
-| **Make it yours** | Choose from 14 cats and adjust body proportions | Choose from six coat colors |
-| **Set the mood** | Switch to moonlight | Visit the night stable |
-| **Sound** | Toggle purring | Toggle breathing, petting, and outdoor ambience |
+| **Cat** | Stroke the head or back. Trace outward along the tail to stretch it. | `Space` pets the back. `T` pets the tail. |
+| **Horse** | Click once to begin on desktop, then move your hand over the horse. On touch screens, press and slide. | Arrow keys select petting areas. `Shift` + arrow keys reach additional areas. `Space` or `Enter` pets the nose. |
 
-Both scenes support touch, mouse, and keyboard controls. The navigation at the bottom of each page lets you switch animals instantly.
+Use the coat swatches to change animals, the moon button to change the lighting, and the speaker button to toggle sound. The cat's adjustment button opens its proportions controls.
 
-## Play locally
+## Make yourself at home
 
-No build step or dependencies are needed. From the repository folder, run:
+The project uses HTML, CSS, JavaScript, and browser rendering. There is no package installation or build step.
 
 ```bash
-python -m http.server 8765
+git clone https://github.com/chittranshsharma/pet-your-animal.git
+cd pet-your-animal
+python -m http.server 8766 --bind 127.0.0.1
 ```
 
-Then open [http://localhost:8765/](http://localhost:8765/) for the horse or [http://localhost:8765/cat.html](http://localhost:8765/cat.html) for the cat.
+Open **[the horse](http://127.0.0.1:8766/)** or **[the cat](http://127.0.0.1:8766/cat.html)** in your browser. Keep the terminal running while you visit.
 
-## Controls
-
-### Cat
-
-- **Mouse or touch:** move across the head or back to pet; stroke outward from the tail to stretch it.
-- **Keyboard:** `Space` pets the back; `T` pets the tail.
-- Use the coat swatches, proportions control, moon, sound, and full screen buttons to shape your visit.
-
-### Horse
-
-- **Mouse or touch:** move across the nose, face, mane, ears, or chin to pet.
-- **Keyboard:** arrow keys move the petting point; `Shift` + arrow keys reach additional areas; `Space` or `Enter` pets the nose.
-- Use the coat swatches, moon, sound, and full screen buttons to change the scene.
-
-## Project layout
+## Under the hood
 
 ```text
-index.html    Horse experience and homepage
-cat.html      Cat experience
-cat.js        Cat interaction and rendering
-assets/       Cat artwork
+pet-your-animal/
+├── index.html    Horse scene, styling, and interactions
+├── cat.html      Cat scene and styling
+├── cat.js        Cat rendering and interactions
+└── assets/       Cat and hand artwork
 ```
+
+The two scenes share the same site and link directly to each other. The horse page includes its artwork and audio inside the HTML; the cat page loads its artwork from `assets/`.
+
+## Hosting
+
+Serve the repository root as a static website. For Vercel, import this repository, select **Other** as the framework, leave the build command empty, and use the repository root as the output directory.
+
+---
 
 <div align="center">
 
-Made with care by [chittranshsharma](https://github.com/chittranshsharma).
+A project by **[chittranshsharma](https://github.com/chittranshsharma)**.
+
+*Take a breath. Give a pet. Come back whenever you like.*
 
 </div>
